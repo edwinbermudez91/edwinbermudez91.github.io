@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Edwin Bermúdez (EHBC) — DevOps & SRE, CNCF Kubestronaut, Kubernetes & Open Source. 11 años de experiencia en infraestructura cloud, seguridad y automatización.">
+  <link rel="canonical" href="https://edwinbermudez91.github.io/">
+  <meta property="og:url" content="https://edwinbermudez91.github.io/">
+  <meta property="og:locale" content="es_CO">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Edwin Bermúdez (EHBC) — DevOps &amp; SRE · CNCF Kubestronaut">
   <meta property="og:description" content="11 años en TI · DevOps &amp; SRE · Kubernetes, OpenShift, Multi-Cloud (Azure, AWS, GCP), DevSecOps y comunidad Cloud Native Medellín.">
@@ -190,7 +193,9 @@
       color: var(--accent);
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 900px) {
+      .nav-bar nav { position: absolute; inset-inline: 0; top: 100%; }
+
       .nav-toggle {
         display: inline-flex;
       }
@@ -198,7 +203,9 @@
       .nav-links {
         display: none;
         position: absolute;
-        inset-block-start: 64px;
+        inset-block-start: 0;
+        max-block-size: calc(100dvh - 65px);
+        overflow-y: auto;
         inset-inline: 0;
         flex-direction: column;
         gap: 0;
@@ -294,7 +301,7 @@
 
     @media (max-width: 900px) {
       .hero-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 32px;
       }
     }
@@ -344,19 +351,6 @@
 
     .hero-avatar:hover {
       border-color: var(--accent);
-    }
-
-    @media (max-width: 520px) {
-      .hero-identity {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .hero-avatar {
-        inline-size: 84px;
-        block-size: 84px;
-      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -491,7 +485,8 @@
       font-family: var(--mono);
       font-size: 0.8125rem;
       line-height: 1.65;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       color: var(--text);
     }
 
@@ -515,7 +510,7 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 20px;
     }
 
@@ -524,7 +519,7 @@
     }
 
     @media (max-width: 720px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
 
     .card {
@@ -540,7 +535,6 @@
 
     .card:hover {
       border-color: var(--accent);
-      box-shadow: inset 0 1px 0 rgba(255, 90, 31, 0.25);
     }
 
     .grid-4 .card {
@@ -678,6 +672,7 @@
     }
 
     .project-top {
+      flex-wrap: wrap;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -722,7 +717,7 @@
     /* Certifications */
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
       gap: 20px;
     }
 
@@ -892,6 +887,27 @@
       color: var(--accent);
     }
 
+    main {
+      overflow-wrap: anywhere;
+      scroll-margin-block-start: 68px;
+    }
+
+    @media (max-width: 520px) {
+      section, .hero { padding-block: 48px; }
+      .hero { padding-block-start: 32px; }
+      section { scroll-margin-block-start: 36px; }
+      .card { padding: 16px; }
+      .grid-4 .card { padding: 12px; }
+      .section-head { gap: 8px; margin-block-end: 20px; }
+      .brand { font-size: 0.75rem; }
+      .hero-identity { flex-direction: row; align-items: center; }
+      .hero-avatar { inline-size: 72px; block-size: 72px; }
+      .hero-subtitle { font-size: 0.875rem; }
+      .cta-row a { flex: 1 1 auto; padding-inline: 12px; }
+      .filter-btn { flex: 1 1 auto; min-block-size: 44px; }
+      .terminal-bar { padding-inline: 12px; gap: 4px; }
+    }
+
     /* Footer */
     footer {
       border-block-start: 1px solid var(--border);
@@ -921,7 +937,7 @@
     <div class="container nav-bar">
       <a href="#hero" class="brand">EHBC <span>//</span> DevOps &amp; SRE</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
-        menu
+        Menú
       </button>
       <nav aria-label="Navegación principal">
         <ul class="nav-links" id="primaryNav">
@@ -956,18 +972,18 @@
             >
             <div>
               <h1>Edwin Bermúdez</h1>
-              <p class="hero-subtitle" style="margin-block-end: 0;">DevOps &amp; SRE · CNCF Kubestronaut · Kubernetes &amp; Open Source</p>
+              <p class="hero-subtitle" style="margin-block-end: 0;">DevOps &amp; SRE · CNCF Kubestronaut</p>
             </div>
           </div>
           <p class="hero-bio">
-            Ingeniero Electrónico con <strong>11 años de experiencia en TI</strong>. Especializado en automatización integral de infraestructura en la nube (<strong>Azure, AWS, GCP</strong>), <strong>Kubernetes / OpenShift</strong>, seguridad en contenedores y observabilidad para construir sistemas resilientes que escalan sin fricciones.
+            Soy ingeniero electrónico con <strong>11 años en TI</strong>. Automatizo infraestructura en <strong>Azure, AWS y Google Cloud</strong> y opero clústeres de <strong>Kubernetes y OpenShift</strong>. En Cloud Native Medellín enseño a desplegar aplicaciones y diagnosticar fallos.
           </p>
           <div class="cta-row">
             <a href="#contacto" class="btn-primary">→ Contactar</a>
-            <a href="#proyectos" class="btn-secondary">Ver Proyectos</a>
+            <a href="#proyectos" class="btn-secondary">Ver proyectos</a>
             <a href="https://github.com/edwinbermudez91" target="_blank" rel="noopener noreferrer" class="btn-secondary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-              GitHub @edwinbermudez91
+              GitHub
             </a>
           </div>
         </div>
@@ -975,7 +991,7 @@
         <div class="terminal-box" aria-label="Resumen técnico en formato terminal">
           <div class="terminal-bar">
             <span>kubectl-profile.yaml</span>
-            <button type="button" class="copy-btn" id="copyProfileBtn">copiar</button>
+            <button type="button" class="copy-btn" id="copyProfileBtn" aria-live="polite">copiar</button>
           </div>
           <pre class="terminal-body" id="profileYaml"><span class="k">apiVersion:</span> <span class="v">platform.ehbc.dev/v1</span>
 <span class="k">kind:</span> <span class="a">Kubestronaut</span>
@@ -1005,10 +1021,10 @@
         <div class="grid-2" style="margin-block-end: 24px;">
           <div class="card about-copy">
             <p>
-              Soy especialista en <strong>DevOps &amp; Site Reliability Engineering (SRE)</strong>, apasionado por <strong>Kubernetes</strong>, los proyectos <strong>Open Source</strong>, la seguridad en contenedores y la automatización de infraestructura.
+              Trabajo en todo el ciclo de vida de las plataformas en la nube, desde la configuración de redes y almacenamiento hasta la operación de servicios en producción.
             </p>
             <p>
-              Gestiono el ciclo de vida completo de plataformas en la nube —desde cómputo, redes y almacenamiento en <strong>Azure / AWS / GCP</strong> hasta la operación y <em>hardening</em> de clústeres <strong>Linux (RHEL)</strong>, <strong>OpenShift</strong> y <strong>Kubernetes</strong>— eliminando silos operativos con pipelines declarativos y enfoque <strong>DevSecOps</strong>.
+              Defino infraestructura con <strong>Terraform</strong> y despliego aplicaciones con <strong>Argo CD</strong>. Integro controles de seguridad en los pipelines y superviso los servicios con <strong>Prometheus y Grafana</strong>.
             </p>
           </div>
           <div class="card about-copy">
@@ -1171,9 +1187,9 @@
         <div class="grid-cards" id="projectsGrid">
           <article class="card project-card" data-category="opensource">
             <div class="project-top">
-              <h4 class="project-title">
+              <h3 class="project-title">
                 <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes" target="_blank" rel="noopener noreferrer">Fundamentos-Kubernetes</a>
-              </h4>
+              </h3>
               <span class="badge badge-ok">41 ★ · Activo</span>
             </div>
             <p class="project-desc">
@@ -1191,9 +1207,9 @@
 
           <article class="card project-card" data-category="opensource">
             <div class="project-top">
-              <h4 class="project-title">
+              <h3 class="project-title">
                 <a href="https://github.com/edwinbermudez91/blindando-kubernetes" target="_blank" rel="noopener noreferrer">blindando-kubernetes</a>
-              </h4>
+              </h3>
               <span class="badge badge-ok">4 ★ · CKS</span>
             </div>
             <p class="project-desc">
@@ -1210,9 +1226,9 @@
 
           <article class="card project-card" data-category="opensource">
             <div class="project-top">
-              <h4 class="project-title">
+              <h3 class="project-title">
                 <a href="https://github.com/edwinbermudez91/Capacitacion_Docker-Kubernetes" target="_blank" rel="noopener noreferrer">Capacitacion_Docker-Kubernetes</a>
-              </h4>
+              </h3>
               <span class="badge badge-ok">2 ★ · Labs</span>
             </div>
             <p class="project-desc">
@@ -1229,9 +1245,9 @@
 
           <article class="card project-card" data-category="opensource">
             <div class="project-top">
-              <h4 class="project-title">
+              <h3 class="project-title">
                 <a href="https://github.com/edwinbermudez91/labs-observabilidad" target="_blank" rel="noopener noreferrer">labs-observabilidad</a>
-              </h4>
+              </h3>
               <span class="badge badge-ok">Activo</span>
             </div>
             <p class="project-desc">
@@ -1247,7 +1263,7 @@
           </article>
           <article class="card project-card" data-category="enterprise">
             <div class="project-top">
-              <h4 class="project-title">Pipeline Multi-Cloud (IaC)</h4>
+              <h3 class="project-title">Pipeline Multi-Cloud (IaC)</h3>
               <span class="badge badge-neutral">Infraestructura</span>
             </div>
             <p class="project-desc">
@@ -1263,7 +1279,7 @@
 
           <article class="card project-card" data-category="enterprise">
             <div class="project-top">
-              <h4 class="project-title">Cluster OpenShift de Alta Disponibilidad</h4>
+              <h3 class="project-title">Cluster OpenShift de Alta Disponibilidad</h3>
               <span class="badge badge-neutral">Plataforma</span>
             </div>
             <p class="project-desc">
@@ -1279,7 +1295,7 @@
 
           <article class="card project-card" data-category="enterprise">
             <div class="project-top">
-              <h4 class="project-title">Plataforma DevSecOps Integrada</h4>
+              <h3 class="project-title">Plataforma DevSecOps Integrada</h3>
               <span class="badge badge-neutral">Seguridad</span>
             </div>
             <p class="project-desc">
@@ -1308,48 +1324,48 @@
           <article class="card">
             <h3 class="card-kicker">CNCF &amp; Kubernetes (Kubestronaut)</h3>
             <div class="badge-list">
-              <span class="cert-item"><img src="https://images.credly.com/images/cd6c6449-6814-4613-a2d3-13cf4ac5be4f/image.png" alt="Kubestronaut" width="22" height="22" loading="lazy">Kubestronaut</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/9945dfcb-1cca-4529-85e6-db1be3782210/kubernetes-security-specialist-logo2.png" alt="CKS" width="22" height="22" loading="lazy">CKS</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png" alt="CKA" width="22" height="22" loading="lazy">CKA</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/cc8adc83-1dc6-4d57-8e20-22171247e052/blob" alt="CKAD" width="22" height="22" loading="lazy">CKAD</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/67dd8a95-8876-4051-9cb9-3d97c204f85a/image.png" alt="KCSA" width="22" height="22" loading="lazy">KCSA</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/f28f1d88-428a-47f6-95b5-7da1dd6c1000/KCNA_badge.png" alt="KCNA" width="22" height="22" loading="lazy">KCNA</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/d7d4ddc8-7df8-4c03-9343-507b51e0ef99/image.png" alt="ICA Istio" width="22" height="22" loading="lazy">ICA (Istio)</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/cd6c6449-6814-4613-a2d3-13cf4ac5be4f/image.png" alt="" width="22" height="22" loading="lazy">Kubestronaut</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/9945dfcb-1cca-4529-85e6-db1be3782210/kubernetes-security-specialist-logo2.png" alt="" width="22" height="22" loading="lazy">CKS</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png" alt="" width="22" height="22" loading="lazy">CKA</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/cc8adc83-1dc6-4d57-8e20-22171247e052/blob" alt="" width="22" height="22" loading="lazy">CKAD</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/67dd8a95-8876-4051-9cb9-3d97c204f85a/image.png" alt="" width="22" height="22" loading="lazy">KCSA</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/f28f1d88-428a-47f6-95b5-7da1dd6c1000/KCNA_badge.png" alt="" width="22" height="22" loading="lazy">KCNA</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/d7d4ddc8-7df8-4c03-9343-507b51e0ef99/image.png" alt="" width="22" height="22" loading="lazy">ICA (Istio)</span>
             </div>
           </article>
 
           <article class="card">
             <h3 class="card-kicker">Multi-Cloud (AWS, GCP &amp; Azure)</h3>
             <div class="badge-list">
-              <span class="cert-item"><img src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="AWS SAA" width="22" height="22" loading="lazy">AWS Solutions Architect Associate</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" alt="AWS CP" width="22" height="22" loading="lazy">AWS Cloud Practitioner</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/08096465-cbfc-4c3e-93e5-93c5aa61f23e/image.png" alt="GCP ACE" width="22" height="22" loading="lazy">GCP Associate Cloud Engineer</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png" alt="Azure AZ-900" width="22" height="22" loading="lazy">Azure Fundamentals (AZ-900)</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="" width="22" height="22" loading="lazy">AWS Solutions Architect Associate</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" alt="" width="22" height="22" loading="lazy">AWS Cloud Practitioner</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/08096465-cbfc-4c3e-93e5-93c5aa61f23e/image.png" alt="" width="22" height="22" loading="lazy">GCP Associate Cloud Engineer</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png" alt="" width="22" height="22" loading="lazy">Azure Fundamentals (AZ-900)</span>
             </div>
           </article>
 
           <article class="card">
             <h3 class="card-kicker">Linux Foundation, Red Hat &amp; GitHub</h3>
             <div class="badge-list">
-              <span class="cert-item"><img src="https://images.credly.com/images/1677b995-9642-44e2-8961-026f84810bbc/blob" alt="LFCS" width="22" height="22" loading="lazy">LFCS</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/a2c14e0a-56cb-4990-809a-23b0850c1f96/Training_Badges_LFCA_for_acclaim.png" alt="LFCA" width="22" height="22" loading="lazy">LFCA</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/f7a9117d-c304-44a5-91db-d45dfbb188bc/Red_Hat_System_Administration_I.png" alt="RH124" width="22" height="22" loading="lazy">Red Hat RH124</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/ba63c066-ce5b-403e-9cb7-c686e129ec28/Red_Hat_System_Administration_II.png" alt="RH134" width="22" height="22" loading="lazy">Red Hat RH134</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/89efc3e7-842b-4790-b09b-9ea5efc71ec3/image.png" alt="GitHub Actions" width="22" height="22" loading="lazy">GitHub Actions</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" alt="GitHub Foundations" width="22" height="22" loading="lazy">GitHub Foundations</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/1677b995-9642-44e2-8961-026f84810bbc/blob" alt="" width="22" height="22" loading="lazy">LFCS</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/a2c14e0a-56cb-4990-809a-23b0850c1f96/Training_Badges_LFCA_for_acclaim.png" alt="" width="22" height="22" loading="lazy">LFCA</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/f7a9117d-c304-44a5-91db-d45dfbb188bc/Red_Hat_System_Administration_I.png" alt="" width="22" height="22" loading="lazy">Red Hat RH124</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/ba63c066-ce5b-403e-9cb7-c686e129ec28/Red_Hat_System_Administration_II.png" alt="" width="22" height="22" loading="lazy">Red Hat RH134</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/89efc3e7-842b-4790-b09b-9ea5efc71ec3/image.png" alt="" width="22" height="22" loading="lazy">GitHub Actions</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" alt="" width="22" height="22" loading="lazy">GitHub Foundations</span>
             </div>
           </article>
 
           <article class="card">
             <h3 class="card-kicker">Cilium eBPF, Open Source &amp; Sistemas</h3>
             <div class="badge-list">
-              <span class="cert-item"><img src="https://images.credly.com/images/c8229ec6-54c3-420f-8453-12a0e0596c8c/tempfile20250605-57-c5zt7d.png" alt="Cilium Gateway API" width="22" height="22" loading="lazy">Cilium Gateway API</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/b649d3b3-29a4-469d-9e28-880df410586a/tempfile20250605-58-qhbtb8.png" alt="Cilium Egress" width="22" height="22" loading="lazy">Cilium Egress GW</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/a0453981-20fd-4faf-9564-946e5b0df059/tempfile20260824-72-m29ur3.png" alt="Cilium cert-manager" width="22" height="22" loading="lazy">Cilium cert-manager</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/decfc438-d202-4b39-909d-286e7ddba5b8/tempfile20250605-82-lddt90.png" alt="Cilium LB-IPAM" width="22" height="22" loading="lazy">Cilium LB-IPAM &amp; L2</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/b7ca49b5-f8e0-4c58-b3d4-6309de25dc09/tempfile20250605-59-997x5b.png" alt="BGP on Cilium" width="22" height="22" loading="lazy">BGP on Cilium</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/b0c5445a-72a2-46ce-a599-96147e210efb/blob" alt="Docker Essentials" width="22" height="22" loading="lazy">Docker Essentials</span>
-              <span class="cert-item"><img src="https://images.credly.com/images/e99e035b-06c9-4a97-b96e-2cad2756180c/blob" alt="LFD102" width="22" height="22" loading="lazy">LFD102 · LFS162</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/c8229ec6-54c3-420f-8453-12a0e0596c8c/tempfile20250605-57-c5zt7d.png" alt="" width="22" height="22" loading="lazy">Cilium Gateway API</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/b649d3b3-29a4-469d-9e28-880df410586a/tempfile20250605-58-qhbtb8.png" alt="" width="22" height="22" loading="lazy">Cilium Egress GW</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/a0453981-20fd-4faf-9564-946e5b0df059/tempfile20260824-72-m29ur3.png" alt="" width="22" height="22" loading="lazy">Cilium cert-manager</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/decfc438-d202-4b39-909d-286e7ddba5b8/tempfile20250605-82-lddt90.png" alt="" width="22" height="22" loading="lazy">Cilium LB-IPAM &amp; L2</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/b7ca49b5-f8e0-4c58-b3d4-6309de25dc09/tempfile20250605-59-997x5b.png" alt="" width="22" height="22" loading="lazy">BGP on Cilium</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/b0c5445a-72a2-46ce-a599-96147e210efb/blob" alt="" width="22" height="22" loading="lazy">Docker Essentials</span>
+              <span class="cert-item"><img src="https://images.credly.com/images/e99e035b-06c9-4a97-b96e-2cad2756180c/blob" alt="" width="22" height="22" loading="lazy">LFD102 · LFS162</span>
             </div>
           </article>
         </div>
@@ -1360,20 +1376,20 @@
             <span>desplegar</span>
           </summary>
           <div class="badge-list">
-            <span class="cert-item"><img src="https://images.credly.com/images/eea11cba-2a98-4bbe-bad2-447878dd34a2/image.png" alt="GCP Load Balancing" width="22" height="22" loading="lazy">GCP Load Balancing</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/42326d44-14ff-4eda-b9c5-7d8f12919253/image.png" alt="GCP App Dev" width="22" height="22" loading="lazy">GCP App Dev Environment</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/b126c61c-4781-4f03-9b2b-062963003abf/image.png" alt="GCP Cloud Network" width="22" height="22" loading="lazy">GCP Cloud Network</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/f1dbea96-0ef4-4857-bb85-3d208a82de10/image.png" alt="GCP Cloud Security" width="22" height="22" loading="lazy">GCP Cloud Security</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/e1131ae3-4a52-4af1-9801-b7853767cf79/image.png" alt="GCP Secure Network" width="22" height="22" loading="lazy">GCP Secure Network</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/2d2deb7d-54a4-4bbd-aae2-66747e916227/image.png" alt="IBM MQ Developer" width="22" height="22" loading="lazy">IBM MQ Developer</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/9988dfad-ffd7-4345-b243-754f1bb70178/image.png" alt="IBM MQ V9.1 SysAdmin" width="22" height="22" loading="lazy">IBM MQ V9.1 SysAdmin</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/39b80b52-77e4-4da5-9a52-7933c1d3bdd7/IBM_Cloud_Private_-_Foundation_Technology.png" alt="IBM Cloud Private" width="22" height="22" loading="lazy">IBM Cloud Private</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/c82b45a6-e457-4e99-a133-21bd056faf6f/image.png" alt="AIX Fundamentals" width="22" height="22" loading="lazy">Interskill AIX Fundamentals</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/2ae3f23f-7b27-46db-8970-35156b19215c/image.png" alt="AIX Experienced" width="22" height="22" loading="lazy">Interskill AIX Experienced</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/4e3d6f9f-55d7-4ea7-b0e6-f4d4ff543e22/image.png" alt="Scrum Foundation" width="22" height="22" loading="lazy">Scrum Foundation (SFPC™)</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/bc08972c-3c7d-4b99-82a0-c94bcca36674/Badges_v8-07_Practitioner.png" alt="Enterprise Design Thinking" width="22" height="22" loading="lazy">Design Thinking Practitioner</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/7b2c708c-a3e1-4c7f-985c-b6b62a5b1db8/image.png" alt="AWS Partner Business" width="22" height="22" loading="lazy">AWS Partner Accreditations</span>
-            <span class="cert-item"><img src="https://images.credly.com/images/928cb70f-b7e3-40cf-aaf0-77945f2a1551/image.png" alt="Red Hat Portfolio" width="22" height="22" loading="lazy">Red Hat Portfolio</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/eea11cba-2a98-4bbe-bad2-447878dd34a2/image.png" alt="" width="22" height="22" loading="lazy">GCP Load Balancing</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/42326d44-14ff-4eda-b9c5-7d8f12919253/image.png" alt="" width="22" height="22" loading="lazy">GCP App Dev Environment</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/b126c61c-4781-4f03-9b2b-062963003abf/image.png" alt="" width="22" height="22" loading="lazy">GCP Cloud Network</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/f1dbea96-0ef4-4857-bb85-3d208a82de10/image.png" alt="" width="22" height="22" loading="lazy">GCP Cloud Security</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/e1131ae3-4a52-4af1-9801-b7853767cf79/image.png" alt="" width="22" height="22" loading="lazy">GCP Secure Network</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/2d2deb7d-54a4-4bbd-aae2-66747e916227/image.png" alt="" width="22" height="22" loading="lazy">IBM MQ Developer</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/9988dfad-ffd7-4345-b243-754f1bb70178/image.png" alt="" width="22" height="22" loading="lazy">IBM MQ V9.1 SysAdmin</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/39b80b52-77e4-4da5-9a52-7933c1d3bdd7/IBM_Cloud_Private_-_Foundation_Technology.png" alt="" width="22" height="22" loading="lazy">IBM Cloud Private</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/c82b45a6-e457-4e99-a133-21bd056faf6f/image.png" alt="" width="22" height="22" loading="lazy">Interskill AIX Fundamentals</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/2ae3f23f-7b27-46db-8970-35156b19215c/image.png" alt="" width="22" height="22" loading="lazy">Interskill AIX Experienced</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/4e3d6f9f-55d7-4ea7-b0e6-f4d4ff543e22/image.png" alt="" width="22" height="22" loading="lazy">Scrum Foundation (SFPC™)</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/bc08972c-3c7d-4b99-82a0-c94bcca36674/Badges_v8-07_Practitioner.png" alt="" width="22" height="22" loading="lazy">Design Thinking Practitioner</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/7b2c708c-a3e1-4c7f-985c-b6b62a5b1db8/image.png" alt="" width="22" height="22" loading="lazy">AWS Partner Accreditations</span>
+            <span class="cert-item"><img src="https://images.credly.com/images/928cb70f-b7e3-40cf-aaf0-77945f2a1551/image.png" alt="" width="22" height="22" loading="lazy">Red Hat Portfolio</span>
           </div>
         </details>
 
@@ -1462,35 +1478,47 @@
         const isOpen = primaryNav.classList.toggle('is-open');
         navToggle.setAttribute('aria-expanded', String(isOpen));
       });
-      primaryNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          primaryNav.classList.remove('is-open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
+      function closeMenu() {
+        primaryNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      document.addEventListener('click', (event) => {
+        if (!navToggle.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('focusin', (event) => {
+        if (event.target !== navToggle && !primaryNav.contains(event.target)) closeMenu();
       });
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
-          primaryNav.classList.remove('is-open');
-          navToggle.setAttribute('aria-expanded', 'false');
+          closeMenu();
           navToggle.focus();
         }
       });
+      matchMedia('(max-width: 900px)').addEventListener('change', closeMenu);
     }
 
     const copyBtn = document.getElementById('copyProfileBtn');
     const profileYaml = document.getElementById('profileYaml');
-    if (copyBtn && profileYaml && navigator.clipboard) {
+    if (copyBtn && profileYaml) {
+      let resetCopy;
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(profileYaml.textContent.trim());
           copyBtn.textContent = 'copiado';
           copyBtn.classList.add('is-copied');
-          setTimeout(() => {
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(profileYaml);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copyBtn.textContent = 'Texto seleccionado';
+        } finally {
+          clearTimeout(resetCopy);
+          resetCopy = setTimeout(() => {
             copyBtn.textContent = 'copiar';
             copyBtn.classList.remove('is-copied');
           }, 1800);
-        } catch {
-          copyBtn.textContent = 'error';
         }
       });
     }
@@ -1513,22 +1541,22 @@
     const sections = Array.from(navAnchors)
       .map((a) => document.querySelector(a.getAttribute('href')))
       .filter(Boolean);
-    if ('IntersectionObserver' in window && sections.length) {
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = '#' + entry.target.id;
-          navAnchors.forEach((a) => {
-            if (a.getAttribute('href') === id) {
-              a.setAttribute('aria-current', 'true');
-            } else {
-              a.removeAttribute('aria-current');
-            }
-          });
-        });
-      }, { rootMargin: '-35% 0px -55% 0px' });
-      sections.forEach((sec) => navObserver.observe(sec));
+    let currentSection;
+    function updateNavigation() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? sections.at(-1) : sections.findLast(section =>
+        section.getBoundingClientRect().top <= 96
+      );
+      if (currentSection === active) return;
+      currentSection = active;
+      navAnchors.forEach(link => {
+        if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
     }
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    updateNavigation();
   </script>
 </body>
 </html>
