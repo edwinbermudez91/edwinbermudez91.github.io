@@ -1,0 +1,36 @@
+# Sistemas operativos
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Datos sensibles y entorno local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs y temporales
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+node_modules/
+
+# Configuración local de agentes y especificaciones (no publicar en GitHub Pages)
+.agents/
+AGENTS.md
+specs/
