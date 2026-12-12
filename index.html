@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Edwin Bermúdez (EHBC) — DevOps & SRE, CNCF Kubestronaut, Kubernetes & Open Source. 11 años de experiencia en infraestructura cloud, seguridad y automatización.">
+  <meta name="description" content="Edwin Bermúdez (EHBC) — Senior DevOps &amp; SRE, CNCF Kubestronaut, Kubernetes & Open Source. Más de 11 años en TI. Infraestructura en la nube, seguridad y automatización.">
   <link rel="canonical" href="https://edwinbermudez91.github.io/">
   <meta property="og:url" content="https://edwinbermudez91.github.io/">
   <meta property="og:locale" content="es_CO">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Edwin Bermúdez (EHBC) — DevOps &amp; SRE · CNCF Kubestronaut">
-  <meta property="og:description" content="11 años en TI · DevOps &amp; SRE · Kubernetes, OpenShift, Multi-Cloud (Azure, AWS, GCP), DevSecOps y comunidad Cloud Native Medellín.">
+  <meta property="og:title" content="Edwin Bermúdez (EHBC) — Senior DevOps &amp; SRE · CNCF Kubestronaut">
+  <meta property="og:description" content="Más de 11 años en TI · Senior DevOps &amp; SRE · Kubernetes, OpenShift, Multi-Cloud (Azure, AWS, GCP), DevSecOps y comunidad Cloud Native Medellín.">
   <meta property="og:image" content="https://edwinbermudez91.github.io/assets/edwin-bermudez.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%23FF5A1F' stroke-width='2'/%3E%3Ctext x='16' y='21' fill='%23F0F6FC' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
-  <title>Edwin Bermúdez (EHBC) — DevOps &amp; SRE · CNCF Kubestronaut</title>
+  <title>Edwin Bermúdez (EHBC) — Senior DevOps &amp; SRE · CNCF Kubestronaut</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -784,7 +784,14 @@
       display: none;
     }
 
-    .extra-certs {
+    .career-list { list-style: none; }
+    .career-list li {
+      padding-block: 12px;
+      border-block-start: 1px solid var(--border);
+    }
+    .career-list .exp-period { display: block; }
+
+    .disclosure {
       margin-block-start: 20px;
       background-color: var(--surface);
       background-image: linear-gradient(to bottom var(--in-oklab), rgba(240, 246, 252, 0.025), transparent 50%);
@@ -794,7 +801,7 @@
       padding: 16px 20px;
     }
 
-    .extra-certs summary {
+    .disclosure summary {
       cursor: pointer;
       font-family: var(--mono);
       font-size: 0.875rem;
@@ -806,16 +813,23 @@
       gap: 12px;
     }
 
-    .extra-certs summary::-webkit-details-marker {
+    .disclosure summary::-webkit-details-marker {
       display: none;
     }
 
-    .extra-certs summary span {
+    .disclosure summary::after {
+      content: "+";
+      color: var(--accent);
+    }
+
+    .disclosure[open] summary::after { content: "−"; }
+
+    .disclosure summary span {
       color: var(--accent);
       font-size: 0.8125rem;
     }
 
-    .extra-certs[open] summary {
+    .disclosure[open] summary {
       margin-block-end: 16px;
       padding-block-end: 12px;
       border-block-end: 1px solid var(--border);
@@ -964,7 +978,7 @@
           <div class="hero-identity">
             <img
               src="./assets/edwin-bermudez.jpg"
-              alt="Edwin Bermúdez — DevOps &amp; SRE · CNCF Kubestronaut"
+              alt="Edwin Bermúdez — Senior DevOps &amp; SRE · CNCF Kubestronaut"
               width="96"
               height="96"
               fetchpriority="high"
@@ -972,11 +986,11 @@
             >
             <div>
               <h1>Edwin Bermúdez</h1>
-              <p class="hero-subtitle" style="margin-block-end: 0;">DevOps &amp; SRE · CNCF Kubestronaut</p>
+              <p class="hero-subtitle" style="margin-block-end: 0;">Senior DevOps &amp; SRE · CNCF Kubestronaut</p>
             </div>
           </div>
           <p class="hero-bio">
-            Soy ingeniero electrónico con <strong>11 años en TI</strong>. Automatizo infraestructura en <strong>Azure, AWS y Google Cloud</strong> y opero clústeres de <strong>Kubernetes y OpenShift</strong>. En Cloud Native Medellín enseño a desplegar aplicaciones y diagnosticar fallos.
+            Soy ingeniero electrónico con <strong>más de 11 años en TI</strong>, de los cuales más de 5 se centran en <strong>DevOps y SRE</strong>. Automatizo despliegues en Kubernetes y OpenShift y gestiono infraestructura en Azure, AWS y Google Cloud.
           </p>
           <div class="cta-row">
             <a href="#contacto" class="btn-primary">→ Contactar</a>
@@ -999,10 +1013,10 @@
   <span class="k">name:</span> <span class="v">edwin-harley-bermudez-cuervo</span>
   <span class="k">location:</span> <span class="v">Medellin, CO</span>
 <span class="k">spec:</span>
-  <span class="k">role:</span> <span class="v">DevOps / SRE / Cloud Engineer</span>
-  <span class="k">experienceYears:</span> <span class="a">11</span>
+  <span class="k">role:</span> <span class="v">Senior DevOps &amp; SRE</span>
+  <span class="k">experienceYears:</span> <span class="a">11+</span>
   <span class="k">certifications:</span> <span class="v">[CKA, CKS, CKAD, KCSA, KCNA, ICA]</span>
-  <span class="k">community:</span> <span class="v">Cloud Native Medellín (Instructor)</span>
+  <span class="k">community:</span> <span class="v">Cloud Native Medellín (Organizador)</span>
 <span class="k">status:</span>
   <span class="k">state:</span> <span class="ok">Ready</span>
   <span class="k">publicRepos:</span> <span class="v">66</span></pre>
@@ -1021,10 +1035,13 @@
         <div class="grid-2" style="margin-block-end: 24px;">
           <div class="card about-copy">
             <p>
-              Trabajo en todo el ciclo de vida de las plataformas en la nube, desde la configuración de redes y almacenamiento hasta la operación de servicios en producción.
+              <strong>Formación</strong> · Ingeniería Electrónica · Escuela Colombiana de Ingeniería Julio Garavito (2009–2014).
             </p>
             <p>
               Defino infraestructura con <strong>Terraform</strong> y despliego aplicaciones con <strong>Argo CD</strong>. Integro controles de seguridad en los pipelines y superviso los servicios con <strong>Prometheus y Grafana</strong>.
+            </p>
+            <p>
+              <strong>Idiomas</strong> · Inglés (competencia básica profesional) y portugués (competencia básica).
             </p>
           </div>
           <div class="card about-copy">
@@ -1032,7 +1049,7 @@
               Como <strong>CNCF Kubestronaut</strong>, cuento con las 5 certificaciones oficiales de Kubernetes (<strong>CKA, CKS, CKAD, KCSA y KCNA</strong>) junto a más de 50 insignias verificadas en tecnologías Cloud Native, Linux y Multi-Cloud.
             </p>
             <p>
-              Soy instructor y mentor activo en <strong>Cloud Native Medellín (CNCF Community Groups)</strong>, donde diseño laboratorios prácticos, retos de <em>troubleshooting</em> y simuladores abiertos para compartir conocimiento real con la comunidad.
+              Soy organizador, instructor y mentor en <strong>Cloud Native Medellín (CNCF Community Groups)</strong>, donde diseño laboratorios prácticos, retos de <em>troubleshooting</em> y simuladores abiertos para compartir conocimiento real con la comunidad.
             </p>
           </div>
         </div>
@@ -1107,6 +1124,7 @@
               <span class="badge">Google Cloud</span>
               <span class="badge">Terraform</span>
               <span class="badge">Linux (RHEL / Ubuntu)</span>
+              <span class="badge">Azure DevOps</span>
               <span class="badge">GitHub Actions</span>
               <span class="badge">Jenkins</span>
               <span class="badge">Bash</span>
@@ -1129,30 +1147,32 @@
         <div class="grid-2">
           <article class="card">
             <div class="exp-header">
-              <h3 class="exp-role">DevOps / SRE Engineer</h3>
-              <span class="exp-period">Actual</span>
+              <h3 class="exp-role">DevOps Consultant</h3>
+              <span class="exp-period">sep 2024 – actualidad</span>
             </div>
-            <div class="exp-org">Controles Empresariales · Consultor</div>
+            <div class="exp-org">Controles Empresariales · Colombia · Remoto</div>
             <p class="exp-desc">
-              Gestión del ciclo de vida completo de plataformas cloud, implementación de pipelines de infraestructura como código, optimización de entornos de producción y fortalecimiento de la postura de seguridad bajo un enfoque DevSecOps.
+              Integro Azure DevOps con OpenShift Pipelines para automatizar las pruebas y los despliegues de aplicaciones en contenedores. Defino infraestructura con Terraform y asesoro a los equipos de desarrollo y operaciones sobre GitOps en entornos híbridos.
             </p>
             <div class="badge-list">
-              <span class="badge">Azure</span>
-              <span class="badge">AWS</span>
-              <span class="badge">Kubernetes</span>
+              <span class="badge">Azure DevOps</span>
               <span class="badge">OpenShift</span>
-              <span class="badge">RHEL</span>
+              <span class="badge">Terraform</span>
+              <span class="badge">GitOps</span>
             </div>
           </article>
 
           <article class="card">
             <div class="exp-header">
-              <h3 class="exp-role">Instructor &amp; Mentor Cloud Native</h3>
+              <h3 class="exp-role">Organizador, instructor y mentor</h3>
               <span class="exp-period">Comunidad</span>
             </div>
             <div class="exp-org">Cloud Native Medellín · CNCF Community Groups</div>
             <p class="exp-desc">
-              Diseño y liderazgo del programa práctico <em>De Cero a Capitán en Kubernetes</em>, creando laboratorios guiados, retos reales de diagnóstico, simuladores interactivos y contenido abierto en YouTube e iximiuz Labs.
+              Diseño laboratorios y retos de diagnóstico para el taller <em>De Cero a Capitán en Kubernetes</em>. También comparto recursos en YouTube e iximiuz Labs.
+            </p>
+            <p class="exp-desc">
+              La Fundación Hispana de Cloud Native me otorgó la credencial <strong>Speaker 2026</strong> por mi participación como ponente en <em>La Hora de Kubernetes</em>.
             </p>
             <div class="badge-list">
               <span class="badge">Kubernetes</span>
@@ -1167,6 +1187,22 @@
             </div>
           </article>
         </div>
+
+        <details class="disclosure">
+          <summary>Experiencia anterior <span>2017–2024</span></summary>
+          <p class="exp-desc">En Capgemini Engineering investigué incidentes de producción con Prometheus y Datadog y automaticé pruebas de carga con GitHub Actions.</p>
+          <ol class="career-list">
+            <li><strong>Capgemini Engineering</strong> · SRE / DevOps Engineer <span class="exp-period">oct 2022 – jul 2024</span></li>
+            <li><strong>EPAM Systems</strong> · System Engineer <span class="exp-period">jul 2022 – sep 2022</span></li>
+            <li><strong>Assist Consultores</strong> · Senior Administrator Platform <span class="exp-period">feb 2022 – jul 2022</span></li>
+            <li><strong>SETI S.A.S</strong> · Middleware Consultant <span class="exp-period">oct 2021 – ene 2022</span></li>
+            <li><strong>Kyndryl</strong> · System Administrator <span class="exp-period">sep 2021 – oct 2021</span></li>
+            <li><strong>IBM</strong> · System Administrator <span class="exp-period">dic 2019 – ago 2021</span></li>
+            <li><strong>DB-System</strong> · Consulting Engineer <span class="exp-period">jun 2019 – dic 2019</span></li>
+            <li><strong>EMTELCO S.A.</strong> · Dispatcher <span class="exp-period">jul 2018 – jun 2019</span></li>
+            <li><strong>Virtesa</strong> · Consultor especialista en virtualización asociado <span class="exp-period">abr 2017 – jul 2017</span></li>
+          </ol>
+        </details>
       </div>
     </section>
 
@@ -1193,7 +1229,7 @@
               <span class="badge badge-ok">41 ★ · Activo</span>
             </div>
             <p class="project-desc">
-              Workshop práctico de 7 semanas (<em>De Cero a Capitán en Kubernetes</em>) con Proyecto Final KubeCafé Express, simulador web interactivo y playgrounds en iximiuz Labs.
+              Taller de siete semanas con el proyecto final <strong>KubeCafé Express</strong>. El simulador usa una cafetería para explicar cómo el servidor de la API recibe solicitudes y el planificador asigna pods a nodos.
             </p>
             <div class="badge-list">
               <span class="badge">Kubernetes</span>
@@ -1335,12 +1371,15 @@
           </article>
 
           <article class="card">
-            <h3 class="card-kicker">Multi-Cloud (AWS, GCP &amp; Azure)</h3>
+            <h3 class="card-kicker">Multi-Cloud (AWS, GCP, Azure y Oracle)</h3>
             <div class="badge-list">
               <span class="cert-item"><img src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="" width="22" height="22" loading="lazy">AWS Solutions Architect Associate</span>
               <span class="cert-item"><img src="https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" alt="" width="22" height="22" loading="lazy">AWS Cloud Practitioner</span>
               <span class="cert-item"><img src="https://images.credly.com/images/08096465-cbfc-4c3e-93e5-93c5aa61f23e/image.png" alt="" width="22" height="22" loading="lazy">GCP Associate Cloud Engineer</span>
               <span class="cert-item"><img src="https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png" alt="" width="22" height="22" loading="lazy">Azure Fundamentals (AZ-900)</span>
+              <span class="cert-item">OCI Foundations Associate · 2021</span>
+              <span class="cert-item">OCI Architect Associate · 2021</span>
+              <span class="cert-item">OCI Cloud Operations Associate · 2021</span>
             </div>
           </article>
 
@@ -1370,10 +1409,9 @@
           </article>
         </div>
 
-        <details class="extra-certs">
+        <details class="disclosure">
           <summary>
-            Ver +14 insignias adicionales (Google Cloud Skill Badges, IBM MQ, AIX &amp; Agilidad)
-            <span>desplegar</span>
+            14 insignias adicionales (Google Cloud Skill Badges, IBM MQ, AIX &amp; Agilidad)
           </summary>
           <div class="badge-list">
             <span class="cert-item"><img src="https://images.credly.com/images/eea11cba-2a98-4bbe-bad2-447878dd34a2/image.png" alt="" width="22" height="22" loading="lazy">GCP Load Balancing</span>
@@ -1465,7 +1503,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 <span>Edwin Bermúdez</span> (EHBC) · DevOps &amp; SRE · CNCF Kubestronaut</div>
+      <div>© 2026 <span>Edwin Bermúdez</span> (EHBC) · Senior DevOps &amp; SRE · CNCF Kubestronaut</div>
       <div>Medellín, Colombia · Alojado en <span>GitHub Pages</span> · <a href="#hero" style="color: var(--accent); text-decoration: none;">↑ inicio</a></div>
     </div>
   </footer>
