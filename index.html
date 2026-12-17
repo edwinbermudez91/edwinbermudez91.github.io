@@ -784,6 +784,49 @@
       display: none;
     }
 
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-thumb-link {
+      display: block;
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+    }
+
+    .video-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-fast);
+    }
+
+    .video-card:hover .video-thumb {
+      transform: scale(1.03);
+    }
+
+    .video-play {
+      position: absolute;
+      inset: auto 10px 10px auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: rgba(13, 17, 23, 0.86);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
     .career-list { list-style: none; }
     .career-list li {
       padding-block: 12px;
@@ -959,6 +1002,7 @@
           <li><a href="#habilidades">Stack</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#certificaciones">Certificaciones</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -1354,6 +1398,108 @@
               <span class="badge">Linux</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS YOUTUBE -->
+    <section id="videos">
+      <div class="container">
+        <div class="section-head">
+          <h2><span class="prefix">//</span>Videos &amp; Sesiones en YouTube</h2>
+          <p class="section-sub">Las 13 sesiones grabadas del workshop práctico de Docker y Kubernetes en mi canal <a href="https://www.youtube.com/@edwinbermudez91" target="_blank" rel="noopener noreferrer">@edwinbermudez91</a>.</p>
+        </div>
+
+        <h3 class="subsection-title">Últimas sesiones publicadas</h3>
+        <div class="grid-3">
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=1aWNE55lKvY" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/1aWNE55lKvY/hqdefault.jpg" alt="Sesión 13: El Kit de Franquicia de KubeCafé: Helm" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=1aWNE55lKvY" target="_blank" rel="noopener noreferrer">Sesión 13 · Helm Charts</a></h4>
+              <span class="badge">Sem 06</span>
+            </div>
+            <p class="project-desc">El Kit de Franquicia de KubeCafé: parametrización con <code>values.yaml</code>, <code>helm upgrade</code> y <code>rollback</code>.</p>
+          </article>
+
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=ukfP3ru8oZI" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/ukfP3ru8oZI/hqdefault.jpg" alt="Sesión 12: Laboratorio Práctico: Probes, LimitRange, RBAC y NetworkPolicies" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=ukfP3ru8oZI" target="_blank" rel="noopener noreferrer">Sesión 12 · Lab Seguridad &amp; RBAC</a></h4>
+              <span class="badge">Sem 05</span>
+            </div>
+            <p class="project-desc">Laboratorio práctico de Probes, LimitRange, RBAC y aislamiento con NetworkPolicies.</p>
+          </article>
+
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=VeWxXpMb_GU" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/VeWxXpMb_GU/hqdefault.jpg" alt="Sesión 11: Control de Calidad y Seguridad: Probes, Resources y RBAC" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=VeWxXpMb_GU" target="_blank" rel="noopener noreferrer">Sesión 11 · Probes, Limits &amp; RBAC</a></h4>
+              <span class="badge">Sem 05</span>
+            </div>
+            <p class="project-desc">Control de calidad y seguridad en KubeCafé: sondas de salud, recursos y mínimo privilegio.</p>
+          </article>
+
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=9TgZ5Xd8EA0" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/9TgZ5Xd8EA0/hqdefault.jpg" alt="Sesión 10: Laboratorio de ConfigMaps, Secrets y Volúmenes" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=9TgZ5Xd8EA0" target="_blank" rel="noopener noreferrer">Sesión 10 · Lab Storage &amp; Secrets</a></h4>
+              <span class="badge">Sem 04</span>
+            </div>
+            <p class="project-desc">Práctica de ConfigMaps, Secrets, PersistentVolumes, PVCs y StatefulSets.</p>
+          </article>
+
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=S1ufWJc2VR4" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/S1ufWJc2VR4/hqdefault.jpg" alt="Sesión 9: Recetas Secretas y Bodega: ConfigMaps, Secrets y Volúmenes" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=S1ufWJc2VR4" target="_blank" rel="noopener noreferrer">Sesión 9 · ConfigMaps &amp; Volúmenes</a></h4>
+              <span class="badge">Sem 04</span>
+            </div>
+            <p class="project-desc">Desacoplamiento de configuración, secretos y almacenamiento persistente en Kubernetes.</p>
+          </article>
+
+          <article class="card video-card">
+            <a href="https://www.youtube.com/watch?v=9M5sjqylqMw" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+              <img src="https://i.ytimg.com/vi/9M5sjqylqMw/hqdefault.jpg" alt="Sesión 8: Laboratorio de Tráfico Avanzado: Gateway API, Canary e IA" class="video-thumb" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play">▶ Ver</span>
+            </a>
+            <div class="project-top">
+              <h4 class="project-title"><a href="https://www.youtube.com/watch?v=9M5sjqylqMw" target="_blank" rel="noopener noreferrer">Sesión 8 · Gateway API &amp; Canary</a></h4>
+              <span class="badge">Sem 03</span>
+            </div>
+            <p class="project-desc">Laboratorio de tráfico avanzado con Cilium Gateway API, Canary deployments e IA local.</p>
+          </article>
+        </div>
+
+        <details class="disclosure">
+          <summary>Ver sesiones anteriores (Sesión 1 a Sesión 7) · 7 videos más</summary>
+          <ul class="career-list" style="margin-block-start: 14px;">
+            <li><span class="exp-period">Semana 03 · Sesión 7</span> <a href="https://www.youtube.com/watch?v=9YwzQ3tPyeg" target="_blank" rel="noopener noreferrer">Conectando Todo: Redes en Kubernetes | El Mesero de Barra y el Recepcionista</a></li>
+            <li><span class="exp-period">Semana 02 · Sesión 6</span> <a href="https://www.youtube.com/watch?v=dyfOd5MhiP8" target="_blank" rel="noopener noreferrer">Laboratorio de Deployments: Escala, Actualiza y Mantén tu Cafetería en Funcionamiento</a></li>
+            <li><span class="exp-period">Semana 02 · Sesión 5</span> <a href="https://www.youtube.com/watch?v=n3wK2hJsmEM" target="_blank" rel="noopener noreferrer">La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación</a></li>
+            <li><span class="exp-period">Semana 01 · Sesión 4</span> <a href="https://www.youtube.com/watch?v=k-BKF5hXW3s" target="_blank" rel="noopener noreferrer">Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar</a></li>
+            <li><span class="exp-period">Semana 01 · Sesión 3</span> <a href="https://www.youtube.com/watch?v=wGE0L44AUaw" target="_blank" rel="noopener noreferrer">El Cerebro y los Músculos: Entendiendo la Arquitectura de Kubernetes</a></li>
+            <li><span class="exp-period">Semana 00 · Sesión 2</span> <a href="https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s" target="_blank" rel="noopener noreferrer">Taller práctico de Docker: Contenedores sin rodeos</a></li>
+            <li><span class="exp-period">Semana 00 · Sesión 1</span> <a href="https://www.youtube.com/watch?v=kcOfQfzBeLI" target="_blank" rel="noopener noreferrer">Docker sin Rodeos: Empaqueta, Ejecuta y Despliega sin Complicaciones</a></li>
+          </ul>
+        </details>
+
+        <div class="cert-actions">
+          <a href="https://www.youtube.com/@edwinbermudez91" target="_blank" rel="noopener noreferrer" class="btn-primary">Ver canal completo en YouTube →</a>
         </div>
       </div>
     </section>
