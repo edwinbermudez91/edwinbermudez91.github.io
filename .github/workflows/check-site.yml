@@ -1,0 +1,33 @@
+name: Validar sitio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar archivos base y XML de sitemap
+        run: |
+          test -f index.html
+          test -f 404.html
+          test -f robots.txt
+          python3 - << 'EOF'
+          import os, re, xml.etree.ElementTree as ET
+          ET.parse('sitemap.xml')
+          html = open('index.html', encoding='utf-8').read()
+          for m in re.finditer(r'(?:src|href)="(\./[^"#?]+)"', html):
+              p = m.group(1)
+              assert os.path.exists(p), f'Missing local asset: {p}'
+          for tag in re.finditer(r'<a[^>]*target=["\']_blank["\'][^>]*>', html):
+              assert 'noopener' in tag.group(0), f'Missing noopener: {tag.group(0)}'
+          print('Sitio y enlaces locales verificados correctamente.')
+          EOF
